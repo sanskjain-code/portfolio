@@ -1,0 +1,519 @@
+/* =========================================
+   1. COLOUR VARIABLES
+   Defined once here, reused everywhere with var(--name).
+   To change a colour later, edit it only in this block.
+   ========================================= */
+:root {
+  --background: #F5F3EE;   /* warm off-white page background */
+  --card: #EAE7DF;         /* beige cards */
+  --text: #292923;         /* main charcoal text */
+  --text-muted: #77766F;   /* secondary text (dates, small details) */
+  --accent: #35465D;       /* muted navy: buttons, links, highlights */
+  --accent-hover: #52647B; /* soft navy: hover state */
+  --border: #DAD7CF;       /* thin borders and dividers */
+
+  /* New colours for extra visual interest */
+  --soft-blue: #E6ECF3;        /* muted soft blue: section bands, image areas */
+  --soft-blue-strong: #C5D2E0; /* slightly deeper soft blue: tag borders */
+  --beige-band: #EFEBE1;       /* warm beige: section bands */
+  --surface: #FBFAF7;          /* near-white: cards sitting on coloured bands */
+  --rose: #C9A3A0;             /* dusty rose: small decorative details only */
+  --rose-soft: #EBD9D6;        /* very light rose: decorative shapes */
+
+  --content-width: 950px;      /* width of the content column */
+}
+
+/* =========================================
+   2. BASIC RESET AND PAGE SETTINGS
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding stays inside an element's width */
+}
+
+html {
+  scroll-behavior: smooth;   /* nav links glide to the section */
+  scroll-padding-top: 5rem;  /* keeps headings from hiding under the sticky nav */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;          /* space between lines of text */
+}
+
+/* =========================================
+   3. TYPOGRAPHY
+   ========================================= */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 3rem;
+  margin: 0.5rem 0;
+}
+
+h2 {
+  font-size: 1.9rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);  /* small navy highlight under each heading */
+  display: inline-block;                   /* line only as wide as the heading */
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+/* Links are navy with a soft underline */
+a {
+  color: var(--accent);
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+/* Visible outline for keyboard users */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   4. NAVIGATION BAR
+   ========================================= */
+header {
+  position: sticky;          /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;               /* keeps it above other content */
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  max-width: calc(var(--content-width) + 3rem);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;             /* puts name and links on one row */
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+nav > a {                    /* your name on the left */
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;          /* removes the bullet points */
+  display: flex;
+  flex-wrap: wrap;           /* links drop to a new line if space runs out */
+  gap: 1.5rem;
+}
+
+nav ul a {
+  color: var(--text);        /* nav links stay charcoal, navy appears on hover */
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);   /* navy underline on hover */
+}
+
+/* =========================================
+   5. PAGE LAYOUT
+   <main> is now full width, so each section can have its own
+   coloured background band across the whole screen.
+   The side padding keeps the CONTENT in a centred column:
+   max() picks the larger value, so on small screens it uses 1.5rem
+   and on wide screens it uses whatever is needed to centre the content.
+   ========================================= */
+section {
+  padding-block: 4.5rem;
+  padding-inline: max(1.5rem, calc((100% - var(--content-width)) / 2));
+}
+
+/* Background bands: each section gets its own look */
+#about,
+#education {
+  background-color: var(--soft-blue);
+}
+
+#projects,
+#contact {
+  background-color: var(--beige-band);
+}
+
+/* =========================================
+   6. HOME SECTION (two-column hero)
+   ========================================= */
+#home {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;   /* text column is a bit wider than photo column */
+  align-items: center;                /* centres both columns vertically */
+  gap: 3rem;
+  padding-top: 6rem;
+  padding-bottom: 5rem;
+  position: relative;                 /* lets the decorative shapes position themselves inside */
+  overflow: hidden;                   /* hides any part of a shape that sticks out */
+}
+
+/* Decorative shapes: made with CSS only, no images.
+   ::before and ::after create extra elements that exist only for decoration. */
+#home::before {
+  content: "";                        /* required for ::before / ::after to appear */
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;                 /* 50% turns a square into a circle */
+  background-color: var(--soft-blue);
+  top: -160px;
+  right: -120px;
+}
+
+#home::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: var(--rose-soft);
+  bottom: 30px;
+  left: -30px;
+}
+
+/* Keeps the real content on top of the shapes */
+#home > * {
+  position: relative;
+  z-index: 1;
+}
+
+#home h1 {
+  font-size: clamp(2.6rem, 6vw, 3.8rem);  /* grows with screen width, between a min and max */
+}
+
+#home p:first-child {
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* Role line */
+#home p:nth-of-type(2) {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+#home p:nth-of-type(3) {
+  max-width: 45ch;
+}
+
+/* Buttons */
+#home a {
+  display: inline-block;
+  margin: 1rem 0.75rem 0 0;
+  padding: 0.7rem 1.6rem;
+  background-color: var(--accent);
+  color: var(--background);
+  border: 2px solid var(--accent);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#home a:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--background);
+}
+
+/* Second button: outlined instead of filled */
+#home a.button-outline {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+#home a.button-outline:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--background);
+}
+
+/* Photo area (right column) */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo {
+  position: relative;
+  width: min(280px, 60vw);            /* 280px, but never wider than 60% of the screen */
+  aspect-ratio: 1 / 1;                /* always a perfect square, so the circle stays round */
+  border-radius: 50%;
+  background-color: var(--soft-blue);
+  border: 6px solid var(--surface);
+  box-shadow: 0 10px 30px rgba(53, 70, 93, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 4rem;
+  color: var(--accent);
+}
+
+/* Dashed dusty-rose ring around the photo */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: -20px;                       /* shorthand: pushes the ring 20px outside on every side */
+  border: 2px dashed var(--rose);
+  border-radius: 50%;
+}
+
+/* Applies when you replace the initials with a real <img> */
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                  /* fills the circle without stretching the photo */
+  border-radius: 50%;
+}
+
+/* =========================================
+   7. ABOUT SECTION (soft blue band)
+   A larger paragraph with a dusty-rose line on the left.
+   ========================================= */
+#about p {
+  max-width: 65ch;
+  font-size: 1.15rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--rose);
+}
+
+/* =========================================
+   8. SKILLS SECTION (plain background, soft blue tags)
+   ========================================= */
+#skills h3 {
+  margin-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Small rose square in front of each group title */
+#skills h3::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  background-color: var(--rose);
+  border-radius: 2px;
+}
+
+#skills ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+#skills li {
+  background-color: var(--soft-blue);
+  color: var(--accent);
+  border: 1px solid var(--soft-blue-strong);
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   9. PROJECTS AND EDUCATION (cards)
+   ========================================= */
+#projects,
+#education {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+#projects h2,
+#education h2 {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-bottom: 0;
+}
+
+article {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  padding: 1.5rem;
+  border-radius: 10px;
+  overflow: hidden;                   /* clips the screenshot to the rounded corners */
+  box-shadow: 0 2px 8px rgba(41, 41, 35, 0.06);   /* soft, barely visible shadow */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(41, 41, 35, 0.12); /* shadow grows as the card lifts */
+}
+
+/* Education cards get a dusty-rose top line to look different from projects */
+#education article {
+  border-top-color: var(--rose);
+}
+
+/* Screenshot area at the top of a project card.
+   Negative margins pull it out to the card's edges, cancelling the padding. */
+.project-image {
+  margin: -1.5rem -1.5rem 1.25rem;
+  aspect-ratio: 16 / 10;
+  background-color: var(--soft-blue);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Second line of a card (technologies / dates) uses softer text */
+article p:nth-of-type(2) {
+  color: var(--text-muted);
+}
+
+article p:last-of-type {
+  margin-bottom: 0;
+}
+
+#projects article a {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
+/* =========================================
+   10. CERTIFICATIONS SECTION
+   ========================================= */
+#certifications ul {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#certifications li {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);  /* navy detail on the left */
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+}
+
+/* =========================================
+   11. CONTACT SECTION
+   ========================================= */
+#contact ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+#contact li {
+  margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   12. FOOTER
+   ========================================= */
+footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+footer p {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   13. RESPONSIVE: TABLETS AND PHONES
+   These rules apply only on screens 700px wide or smaller.
+   ========================================= */
+@media (max-width: 700px) {
+  nav {
+    flex-direction: column;  /* name above links */
+    gap: 0.5rem;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 0.5rem 1.1rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  section {
+    padding-block: 3rem;              /* only top/bottom: side padding stays */
+  }
+
+  #home {
+    grid-template-columns: 1fr;       /* two columns become one */
+    gap: 3rem;
+    padding-top: 3.5rem;
+  }
+
+  #home::before {
+    width: 260px;
+    height: 260px;
+    top: -100px;
+    right: -100px;
+  }
+
+  html {
+    scroll-padding-top: 7rem; /* nav is taller on phones */
+  }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

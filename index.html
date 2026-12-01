@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Basic page settings -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Sanskriti Jain, B.Tech Computer Science student.">
+  <title>Sanskriti Jain | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =========================================
+       HEADER + NAVIGATION BAR
+       Each link points to a section using its id.
+       ========================================= -->
+  <header>
+    <nav>
+      <a href="#home">Sanskriti Jain</a>
+
+      <!-- Hamburger button: only visible on mobile (CSS) and controlled by script.js -->
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- All main page content goes inside <main> -->
+  <main>
+
+    <!-- =========================================
+         1. HOME / INTRODUCTION
+         The first thing visitors see.
+         ========================================= -->
+    <section id="home">
+
+      <!-- Left column: introduction text -->
+      <div class="hero-text">
+        <p>Hello, I am</p>
+        <h1>Sanskriti Jain</h1>
+        <p>3rd-year B.Tech Computer Science student</p>
+        <p>I enjoy building simple projects, exploring new technologies,
+             and learning how things work through hands-on practice.</p>
+        <a href="#projects">View my projects</a>
+        <a href="#contact" class="button-outline">Contact me</a>
+      </div>
+
+      <!-- Right column: photo area.
+           To add your photo, replace <span>SJ</span> with:
+           <img src="images/profile.jpg" alt="Photo of Sanskriti Jain"> -->
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <span>SJ</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================
+         2. ABOUT ME
+         A short personal introduction.
+         ========================================= -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a third-year B.Tech Computer Science student at Chameli Devi Group of Institutions,
+         Indore. I enjoy learning about technology, especially Artificial Intelligence, 
+         programming, and software development. I have worked with C++ and Python and 
+         like exploring new concepts by building small projects and solving problems.
+         My goal is to keep improving my skills, gain practical experience, and build a career 
+         in the tech industry.
+      </p>
+    </section>
+
+    <!-- =========================================
+         3. SKILLS
+         Skills are grouped into small lists.
+         ========================================= -->
+    <section id="skills">
+      <h2>Skills</h2>
+
+      <h3>Programming Languages</h3>
+      <ul>
+        <li>C++</li>
+        <li>Python</li>
+      </ul>
+
+      <h3>Web Development</h3>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+
+      <h3>Tools</h3>
+      <ul>
+        <li>Git & GitHub</li>
+        <li>VS Code</li>
+        <li>Python idle</li>
+        <li>My SQL</li>
+      </ul>
+    </section>
+
+    <!-- =========================================
+         4. PROJECTS
+         Each project is one <article>.
+         Copy an <article> block to add more projects.
+         ========================================= -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article>
+        <figure class="project-image">
+        <img src="images/newsapp.png" alt="Screenshot of NewsApp Desktop Reader">
+        </figure>
+
+        <h3>NewsApp - Desktop News Reader</h3>
+        <p>A Python-based desktop application that displays news articles in a simple, user-friendly interface. Users can browse news and navigate between articles using next and previous options.</p>
+        <p>Technologies: Python, Tkinter, NewsAPI</p>
+        <a href="https://github.com/sanskjain-code/News_Application" target="_blank">View Code</a>
+      </article>
+
+      <article>
+        <!-- Screenshot area. Replace the <span> with:
+             <img src="images/project2.png" alt="Screenshot of Project 2"> -->
+        <figure class="project-image">
+          <span>Project screenshot</span>
+        </figure>
+        <h3>Wallpaper Viewer GUI</h3>
+        <p>A simple Python-based desktop application that allows users to view and browse different wallpapers through a graphical interface. Users can explore images and switch between wallpapers easily.</p>
+        <p>Technologies: Python, Tkinter, Pillow (PIL)</p>
+        <a href="https://github.com/sanskjain-code/Wallpaper_viewer_GUI" target="_blank">View code</a>
+      </article>
+    </section>
+
+    <!-- =========================================
+         5. EDUCATION
+         Your degree and schooling, latest first.
+         ========================================= -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <article>
+        <h3>B.Tech in Computer Science</h3>
+        <p>Chameli Devi Group of Institutions, Indore</p>
+        <p>2024 - Present (3rd year)</p>
+      </article>
+
+      <article>
+        <h3>Class 12th CBSE</h3>
+        <p>Kendriya Vidhyalaya</p>
+        <p>2024</p>
+      </article>
+    </section>
+
+    <!-- =========================================
+         6. CERTIFICATIONS
+         Courses or certificates you have completed.
+         ========================================= -->
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <ul>
+        <li>BGI Hackathon - Certificate of Participation, 2026</li>
+        <li>Chatbot Development - Certificate of Participation, 2026</li>
+      </ul>
+    </section>
+
+    <!-- =========================================
+         7. CONTACT
+         Simple links so visitors can reach you.
+         ========================================= -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I would love to hear from you.</p>
+      <ul>
+        <li>Email: <a href="mailto:sanskjain@gmail.com">sanskjain@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/sanskjain-code">sanskjain-code</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/sanskriti-jain-0a9229241/">linkedin.com</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+       Small closing line at the bottom.
+       ========================================= -->
+  <footer>
+    <p>&copy; 2026 Sanskriti Jain</p>
+  </footer>
+
+  <!-- Scroll-to-top button: shown or hidden by script.js -->
+  <button id="scroll-top" class="scroll-top" type="button" aria-label="Scroll to top">&uarr;</button>
+
+  <!-- JavaScript: placed last so the page content exists before the script runs -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
